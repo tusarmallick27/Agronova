@@ -1,8 +1,14 @@
-<div align="center"><img src="https://capsule-render.vercel.app/api?type=waving&height=250&color=0:052E16,35:14532D,70:16A34A,100:052E16&text=AGRONOVA&fontSize= sixty&fontColor=FFFFFF&fontAlignY=38&desc=THE%20INTELLIGENCE%20BEHIND%20EVERY%20HARVEST&descSize=15&descAlignY=58&animation=fadeIn" width="100%" />🌿 AGRONOVA
+<div align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:052E16,50:15803D,100:16A34A&height=220&section=header&text=AGRONOVA&fontSize=65&fontColor=FFFFFF&fontAlignY=40&desc=THE%20INTELLIGENCE%20BEHIND%20EVERY%20HARVEST&descSize=16&descAlignY=60&animation=fadeIn" width="100%" alt="AGRONOVA Banner"/>🌿 The Intelligence Behind Every Harvest
 
-The Intelligence Behind Every Harvest
+Transforming Agriculture Through AI, Satellite Intelligence & Smart Farming.
 
-Transforming Agriculture Through Artificial Intelligence, Satellite Intelligence & Smart Farming.
+<p>
+<a href="https://agronova-blush.vercel.app/"><img src="https://img.shields.io/badge/VISIT_LIVE_WEBSITE-16A34A?style=for-the-badge&logo=vercel&logoColor=white"/></a>
+<img src="https://img.shields.io/badge/AI_POWERED-15803D?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/SMART_AGRICULTURE-166534?style=for-the-badge"/>
+</p>BUILD • INNOVATE • CULTIVATE • SUSTAIN
+
+</div>---.
 
 <p>
   <a href="https://agronova-blush.vercel.app/"><img src="https://img.shields.io/badge/🌐_LIVE_DEMO-Visit_Agronova-16A34A?style=for-the-badge" /></a>
