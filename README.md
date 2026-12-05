@@ -1,55 +1,160 @@
-# AGRONOVA — The Intelligence Behind Every Harvest
+<div align="center"><img src="https://capsule-render.vercel.app/api?type=waving&height=250&color=0:052E16,35:14532D,70:16A34A,100:052E16&text=AGRONOVA&fontSize= sixty&fontColor=FFFFFF&fontAlignY=38&desc=THE%20INTELLIGENCE%20BEHIND%20EVERY%20HARVEST&descSize=15&descAlignY=58&animation=fadeIn" width="100%" />🌿 AGRONOVA
 
-AGRONOVA is an AI-powered agricultural intelligence and farm management platform built for Indian farmers, farm managers, and agricultural communities.
+The Intelligence Behind Every Harvest
 
-## Key Capabilities
+Transforming Agriculture Through Artificial Intelligence, Satellite Intelligence & Smart Farming.
 
-- **Immersive Emerald Glassmorphic Dashboard**: Aerial farmland backdrop, collapsible 12-item navigation sidebar, global search, quick-action launcher, and responsive mobile drawer.
-- **Farm Field Monitoring Visualization**: Interactive aerial plot overlay with field health scores, moisture markers, and floating field inspection popovers (explicitly labelled as a demonstration overlay when live satellite telemetry is not connected).
-- **Field Health Overview & Soil Health Summary**: Transparent composite scoring from documented indicators plus manual/lab NPK & pH test logging with instant agronomic recommendations.
-- **Weather Intelligence**: Configurable location with farming-specific advisories (irrigation suitability, rainfall expectation, spraying window, crop weather risk) powered by OpenWeatherMap (with clearly labelled sample fallback when unconfigured).
-- **AI Crop Doctor**: Multimodal leaf/crop image screening powered server-side via Gemini (`@google/genai`), returning preliminary condition assessment, confidence, visual symptoms, next steps, prevention, and KVK escalation guidance.
-- **Multilingual AI Farming Assistant**: Floating conversational assistant supporting **English**, **हिन्दी (Hindi)**, and **বাংলা (Bengali)** with farm context awareness.
-- **Indian Mandi Market Intelligence**: Crop-wise & APMC market-wise comparison across Indian states with historical price charts, connected to `data.gov.in` Agmarknet (with clearly labelled sample fallback when unconfigured).
-- **Complete Farm Operations Suite**: Dedicated functional pages for Crop Management, Field Monitoring, Soil Health, Weather Intelligence, Smart Irrigation, Equipment Management, Market Prices, AI Crop Doctor, Reports & Analytics (CSV/JSON export), Alerts & Notifications, and Settings.
+<p>
+  <a href="https://agronova-blush.vercel.app/"><img src="https://img.shields.io/badge/🌐_LIVE_DEMO-Visit_Agronova-16A34A?style=for-the-badge" /></a>
+  <img src="https://img.shields.io/badge/AI-POWERED-15803D?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/SMART-AGRICULTURE-166534?style=for-the-badge" />
+</p><p>
+  <b>BUILD • INNOVATE • CULTIVATE • SUSTAIN</b>
+</p></div>---
 
-## Quick Start (Local Development)
+🌱 About AGRONOVA
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Copy environment template:
-   ```bash
-   cp .env.example .env.local
-   ```
-   > **Note:** AGRONOVA works out of the box with a persistent local JSON store (`data/agronova-db.json`) and a 1-click **Demo Farmer** session (`demo@agronova.in` / `Agronova@2026`). Add your API keys in `.env.local` to activate live Gemini AI, OpenWeatherMap, Agmarknet Mandi feeds, and Supabase persistence.
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-4. Open [http://localhost:3000](http://localhost:3000).
+AGRONOVA is an intelligent agriculture management platform designed to bring modern technology and artificial intelligence into farming.
 
-## Environment Variables (`.env.example`)
+It aims to help farmers and agricultural professionals make smarter, data-driven decisions through a centralized dashboard that brings together crop monitoring, satellite-based field intelligence, soil health analysis, weather insights, and irrigation management.
 
-| Variable | Purpose | Required? |
-| --- | --- | --- |
-| `AGRONOVA_SESSION_SECRET` | HMAC secret for signed session cookies | Recommended in production |
-| `GEMINI_API_KEY` | Server-side Gemini AI for Crop Doctor & Multilingual Assistant | Optional (demo fallback if unset) |
-| `GEMINI_MODEL` | Gemini model ID (default `gemini-2.5-flash`) | Optional |
-| `OPENWEATHER_API_KEY` | Live weather & 5-day forecast API | Optional (sample fallback if unset) |
-| `DATA_GOV_IN_API_KEY` | Live Indian Agmarknet mandi price API | Optional (sample fallback if unset) |
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL | Optional |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key | Optional |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service role key (server-only) | Optional |
+Our vision is to make agriculture more intelligent, efficient, sustainable, and future-ready.
 
-## Supabase Setup
+«From traditional farming to intelligent farming — AGRONOVA is building the bridge.»
 
-Run `supabase/schema.sql` inside your Supabase SQL Editor to provision all 14 tables, indexes, foreign keys, and Row Level Security (`RLS`) policies.
+---
 
-## Production Build
+🚀 Core Features
 
-```bash
-npm run build
-npm run start
-```
+<table>
+<tr>
+<td width="50%">🛰️ Satellite Field Monitoring
+
+- Satellite-based field visualization
+- NDVI vegetation health insights
+- Field condition monitoring
+- Crop health indicators
+
+</td>
+<td width="50%">🌾 Smart Crop Management
+
+- Crop monitoring dashboard
+- Crop health overview
+- Field management insights
+- Agricultural activity tracking
+
+</td>
+</tr>
+<tr>
+<td width="50%">🧪 Soil Health Intelligence
+
+- Nitrogen (N) monitoring
+- Phosphorus (P) monitoring
+- Potassium (K) monitoring
+- Soil organic matter insights
+
+</td>
+<td width="50%">🌦️ Weather Intelligence
+
+- Weather overview
+- Temperature monitoring
+- Humidity information
+- Wind and rainfall insights
+
+</td>
+</tr>
+<tr>
+<td width="50%">💧 Smart Irrigation
+
+- Irrigation scheduling
+- Soil moisture monitoring
+- Water management insights
+- Irrigation task tracking
+
+</td>
+<td width="50%">🤖 AI Farming Assistant
+
+- AI-powered agricultural assistance
+- Farming-related queries
+- Crop and soil guidance
+- Intelligent farming support
+
+</td>
+</tr>
+</table>---
+
+📊 Intelligent Dashboard
+
+AGRONOVA brings essential farming insights into one centralized dashboard.
+
+Dashboard Metric| Demonstration Value
+Total Fields| 24
+Total Area| 125.6 ha
+Crops Growing| 6
+AI Health Score| 86/100
+NDVI| 0.84
+Soil Moisture| 52%
+
+The values above represent the dashboard's displayed demonstration data, not verified live agricultural measurements.
+
+---
+
+🖥️ Platform Preview
+
+<div align="center">Experience Intelligent Agriculture
+
+<a href="https://agronova-blush.vercel.app/">
+  <img src="https://img.shields.io/badge/EXPLORE_LIVE_PLATFORM-AGRONOVA-15803D?style=for-the-badge&logo=vercel&logoColor=white" />
+</a>"Open AGRONOVA →" (https://agronova-blush.vercel.app/)
+
+</div>---
+
+🧠 Technology Vision
+
+AGRONOVA is built around the integration of modern digital technologies and agricultural intelligence.
+
+- Artificial Intelligence
+- Satellite-Based Monitoring
+- Agricultural Data Analytics
+- Smart Irrigation Systems
+- Weather Intelligence
+- Digital Agriculture Management
+
+---
+
+🎯 Our Mission
+
+We believe the future of agriculture should be:
+
+- Smarter: Using AI and intelligent insights.
+- Efficient: Improving agricultural decision-making.
+- Sustainable: Encouraging responsible resource management.
+- Connected: Bringing farming information into one platform.
+- Accessible: Making modern agricultural technology easier to explore.
+
+---
+
+🔮 Future Roadmap
+
+- [ ] Advanced AI crop disease identification
+- [ ] Real-time IoT sensor integration
+- [ ] Advanced satellite imagery and NDVI analytics
+- [ ] Predictive crop yield intelligence
+- [ ] Smart automated irrigation integration
+- [ ] Personalized farmer recommendations
+- [ ] Multilingual farmer assistance
+- [ ] Advanced agricultural analytics and reporting
+
+---
+
+🌍 Our Vision
+
+<div align="center">THE FUTURE OF FARMING IS INTELLIGENT.
+
+Where Artificial Intelligence Meets Agriculture.
+
+🌱 Growing Smarter. Farming Better. Building Tomorrow.
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=130&color=0:052E16,50:16A34A,100:052E16&section=footer" width="100%" />AGRONOVA — The Intelligence Behind Every Harvest.
+
+</div>
