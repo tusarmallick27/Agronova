@@ -58,9 +58,15 @@ export interface FieldPlot {
   moisturePct: number;
   healthScore: number;
   irrigationStatus: IrrigationStatus;
-  markerX: number; // percentage 0-100 on aerial map
-  markerY: number; // percentage 0-100 on aerial map
-  polygonPoints: string; // SVG polygon points in 1000x560 viewBox
+  /** @deprecated legacy pixel position on the old static aerial image */
+  markerX: number;
+  /** @deprecated legacy pixel position on the old static aerial image */
+  markerY: number;
+  /** @deprecated legacy SVG points in the old 1000x560 viewBox */
+  polygonPoints: string;
+  /** Geographic field boundary as an open ring of [longitude, latitude] pairs (WGS84). */
+  boundary?: [number, number][];
+  centroid?: { lat: number; lng: number };
   lastMonitoredAt: string;
   isDemo?: boolean;
 }

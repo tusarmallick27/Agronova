@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
-import { Loader2, Map as MapIcon, Plus, Trash2, X } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { Loader2, Map as MapIcon, MapPin, Plus, Trash2, X } from "lucide-react";
+import { formatAreaParts } from "@/lib/geo";
+import type { FocusRequest } from "@/components/map/SatelliteFieldMap";
 import { useAgronova } from "@/components/providers/AgronovaProvider";
 import { FarmMonitoringMap } from "@/components/dashboard/FarmMonitoringMap";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -20,6 +22,8 @@ export default function FieldsPage() {
   const [moisturePct, setMoisturePct] = useState("58");
   const [healthScore, setHealthScore] = useState("85");
   const [status, setStatus] = useState<FieldPlot["status"]>("active");
+  const [focusRequest, setFocusRequest] = useState<FocusRequest | null>(null);
+  const mapAnchorRef = useRef<HTMLDivElement>(null);
 
   if (!data) return null;
 
@@ -27,14 +31,6 @@ export default function FieldsPage() {
     e.preventDefault();
     setSaving(true);
     try {
-      const idx = (data?.fields.length || 0) % 4;
-      const coords = [
-        { x: 25, y: 32, p: "85,70 385,55 415,240 105,255" },
-        { x: 66, y: 30, p: "430,52 895,72 865,245 445,235" },
-        { x: 43, y: 57, p: "240,268 585,256 600,395 255,405" },
-        { x: 74, y: 72, p: "618,262 888,266 868,490 612,480" },
-      ][idx];
-
       const res = await fetch("/api/fields", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -46,9 +42,6 @@ export default function FieldsPage() {
           moisturePct: Number(moisturePct) || 55,
           healthScore: Number(healthScore) || 85,
           status,
-          markerX: coords.x,
-          markerY: coords.y,
-          polygonPoints: coords.p,
         }),
       });
       if (res.ok) {
@@ -91,7 +84,7 @@ export default function FieldsPage() {
             </h1>
           </div>
           <p className="mt-1 text-xs text-emerald-200/75">
-            Register plots, inspect individual field conditions, and track moisture & canopy scores.
+            Draw field boundaries on satellite imagery for measured areas, or register a plot by hand.
           </p>
         </div>
 
@@ -104,7 +97,9 @@ export default function FieldsPage() {
         </button>
       </div>
 
-      <FarmMonitoringMap />
+      <div ref={mapAnchorRef}>
+        <FarmMonitoringMap editable focusRequest={focusRequest} />
+      </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {data.fields.map((field) => (
@@ -115,6 +110,19 @@ export default function FieldsPage() {
                   {field.name}
                 </h3>
                 <p className="text-xs text-lime-300">{field.cropType}</p>
+                {field.boundary ? (
+                  <button
+                    onClick={() => {
+                      setFocusRequest({ fieldId: field.id, nonce: Date.now() });
+                      mapAnchorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }}
+                    className="mt-1.5 inline-flex items-center gap-1 rounded-md text-[11px] font-medium text-emerald-200 underline-offset-2 hover:underline cursor-pointer"
+                  >
+                    <MapPin className="h-3 w-3" /> Show on map
+                  </button>
+                ) : (
+                  <p className="mt-1.5 text-[11px] text-amber-200/80">Not mapped yet</p>
+                )}
               </div>
               <button
                 onClick={() => toggleStatus(field)}
@@ -132,7 +140,11 @@ export default function FieldsPage() {
               <div className="rounded-xl border border-emerald-400/15 bg-emerald-950/55 p-2">
                 <div className="text-[10px] text-emerald-200/65">Area</div>
                 <div className="mt-0.5 font-mono font-semibold text-white">
-                  {field.areaHectares} ha
+                  {formatAreaParts(Number(field.areaHectares)).hectares} ha
+                </div>
+                <div className="text-[10px] text-emerald-200/60">
+                  {formatAreaParts(Number(field.areaHectares)).acres} ac
+                  {field.boundary ? " · measured" : ""}
                 </div>
               </div>
               <div className="rounded-xl border border-emerald-400/15 bg-emerald-950/55 p-2">
