@@ -451,6 +451,14 @@ export function updateField(
     farmId: farm.id,
     lastMonitoredAt: new Date().toISOString(),
   };
+  if (patch.areaHectares !== undefined) {
+    farm.totalAreaHectares = Number(
+      db.fields
+        .filter((f) => f.farmId === farm.id)
+        .reduce((s, f) => s + Number(f.areaHectares), 0)
+        .toFixed(2)
+    );
+  }
   writeDb(db);
   return db.fields[idx];
 }

@@ -104,3 +104,53 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* MapLibre field map */
+.agro-field-label {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 9999px;
+  border: 1px solid rgba(163, 230, 53, 0.45);
+  background: rgba(4, 19, 12, 0.85);
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.agro-field-label:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 2px;
+}
+.agro-search-pin {
+  height: 18px;
+  width: 18px;
+  border-radius: 9999px;
+  border: 3px solid #f1f8f4;
+  background: var(--accent-gold);
+  box-shadow: 0 0 0 4px rgba(212, 169, 78, 0.35);
+}
+.maplibregl-ctrl-group {
+  background: rgba(4, 19, 12, 0.88) !important;
+  border: 1px solid rgba(110, 231, 183, 0.2);
+}
+.maplibregl-ctrl-group button + button {
+  border-top-color: rgba(110, 231, 183, 0.18) !important;
+}
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1) brightness(1.6);
+}
+.maplibregl-ctrl-scale {
+  background: rgba(4, 19, 12, 0.75) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--text-sage) !important;
+}
+.maplibregl-ctrl-attrib {
+  background: rgba(4, 19, 12, 0.8) !important;
+  color: var(--text-sage) !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--text-primary) !important;
+}
